@@ -23,7 +23,7 @@ Optional: true.
 Example:  
 
 ```jsx
-sectionSelector: ".container"
+sectionSelector: ".product-container"
 ```
 
 `postNavigateFns`:
