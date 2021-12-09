@@ -1,0 +1,1 @@
+While this page is being created you can understand how to create a variants extractor looking for others created in the past. The folder that holds all of them is at `src/providers/generalScraper/variantsExtractors`.
