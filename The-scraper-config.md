@@ -4,7 +4,7 @@ The scraperConfig object exported by your config file consists of different conf
 
 We could separate those in 3 sections:
 
-- [Variants Strategy](#variants-strategy)
+- [Variants extractor Strategy](#variants-strategy)
 - [General configuration](#general-configuration)
 - [Extractors](#extractors)
 
