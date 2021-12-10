@@ -90,9 +90,21 @@ Example:
         maxLength: 1000,
       },
     }, // extract key value pairs from the descriptions
-    'normalizeProduct', // remove deduplicate images and videos etc..
+    'normalizeProduct', // remove duplacated images and videos etc..
   ],
 ```
 
-<h3 id="variants-strategy">Variants strategy</h3>
+<h3 id="variants-strategy">Variants Extractor</h3>
+
+This is where we will define the strategy which we are going to extract our variables from the provider to be worked on.
+If we aren't working in a generic platform like (shopify,bigcommerce,wix...) we will need to create a new variant extractor strategy.
+In this variant extractor we will develop the logic to extract each variant for the product and returns the specific information for each variant.
+
+```ts
+  variantsExtractor: {
+    strategy: 'bigcommerce',
+  },
+```
+After we define the strategy, we are available to define the extractor for each attribute from the Product class.
+
 <h3 id="extractors">Extractors</h3>
