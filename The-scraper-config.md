@@ -28,7 +28,8 @@ sectionSelector: ".product-container"
 
 `postNavigateFns`:
 
-Array of functions to be executed right after navigating to the url to be scraped. Use this to manipulate the DOM before extracting any data, check if the page is available, or even to send custom data to the extractors to be executed later.
+Array of functions to be executed right after navigating to the url to be scraped.
+Use this to manipulate the DOM before extracting any data, check if the page is available, or even to send custom data to the extractors to be consumed later.
 
 Type: ({ fnName: string, fnParams: object } | string)[].
 
@@ -37,11 +38,23 @@ Optional: true.
 Example: 
 
 ```jsx
-postNavigateFns: [
+  postNavigateFns: [
+    // check for status code 400 to define the 404 page
     {
       fnName: 'checkNotFound',
       fnParams: {
         strategy: 'statusCode',
+      },
+    },
+    // remove all the images for the container .product__description
+    {
+      fnName: 'customFunction',
+      fnParams: {
+        fnCode: async (_fnParams, page, extractorsDataObj) => {
+          await page.evaluate(() => {
+            return document.querySelectorAll('.product__description img').forEach(e => e.remove())
+          })
+        },
       },
     },
   ],
