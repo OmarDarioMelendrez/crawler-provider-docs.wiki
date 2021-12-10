@@ -4,8 +4,9 @@ The scraperConfig object exported by your config file consists of different conf
 
 We could separate those in 3 sections:
 
-- [Variants extractor Strategy](#variants-strategy)
+
 - [General configuration](#general-configuration)
+- [Variants extractor Strategy](#variants-strategy)
 - [Extractors](#extractors)
 
 <h3 id="general-configuration"> General configuration </h3>
@@ -22,7 +23,7 @@ Optional: true.
 
 Example:  
 
-```jsx
+```ts
 sectionSelector: ".product-container"
 ```
 
@@ -37,7 +38,7 @@ Optional: true.
 
 Example: 
 
-```jsx
+```ts
   postNavigateFns: [
     // check for status code 400 to define the 404 page
     {
@@ -67,26 +68,29 @@ We can't use custom functions, but we have a set of functions of which some can 
 
 Example:
 
-```jsx
+```ts
   postProcessFns: [
-    'generateDescriptionFromMainDescription',
-    'extractImagesFromAdditionalSections',
-    'extractVideosFromAdditionalSections',
-    'populateSizeAndColor',
+    'generateDescriptionFromMainDescription', // generate the plain text description from the main description outerHTML
+    'extractImagesFromAdditionalSections', // extact images from the descriptions
+    'extractVideosFromAdditionalSections', // extact videos from the descriptions
+    '    {
+      fnName: 'populateSizeAndColor',
+      fnParams: { sizeKeys: ['Size', 'size', 'SIZE'], colorKeys: ['color', 'Color', 'Colour'] },
+    }, // populate color and size from the options
     {
       fnName: 'extractBulletsFromAdditionalSections',
       fnParams: {
         maxLength: 1000,
       },
-    },
+    }, // extract bullets from the descriptions
     {
       fnName: 'extractKeyValuePairsFromAdditionalSections',
       fnParams: {
         filterKeys: ['https'],
         maxLength: 1000,
       },
-    },
-    'normalizeProduct',
+    }, // extract key value pairs from the descriptions
+    'normalizeProduct', // remove deduplicate images and videos etc..
   ],
 ```
 
