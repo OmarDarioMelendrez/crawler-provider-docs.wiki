@@ -62,19 +62,32 @@ Example:
 
 `postProcessFns`:
 
+Array of functions to be executed right after all the extractors extract the information from the Url.
+We can't use custom functions, but we have a set of functions of which some can be configured with extra options.
+
 Example:
 
 ```jsx
-postProcessFns: [
-  {
-     fnName: 'extractBulletsFromAdditionalSections',
-     fnParams: {maxLength: 1000, filterRegexp: '[*]'}
-  },
-  'generateDescriptionFromMainDescription',
-  'populateSizeAndColor',
-  'deduplicateImages',
-  'deduplicateVideos',
-]
+  postProcessFns: [
+    'generateDescriptionFromMainDescription',
+    'extractImagesFromAdditionalSections',
+    'extractVideosFromAdditionalSections',
+    'populateSizeAndColor',
+    {
+      fnName: 'extractBulletsFromAdditionalSections',
+      fnParams: {
+        maxLength: 1000,
+      },
+    },
+    {
+      fnName: 'extractKeyValuePairsFromAdditionalSections',
+      fnParams: {
+        filterKeys: ['https'],
+        maxLength: 1000,
+      },
+    },
+    'normalizeProduct',
+  ],
 ```
 
 <h3 id="variants-strategy">Variants strategy</h3>
