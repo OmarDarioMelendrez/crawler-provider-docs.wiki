@@ -1,4 +1,4 @@
-<h2 id="scraper-structure">Scraper structure</h2>
+# Scraper structure
 
 The scraperConfig object exported by your config file consists of different configurations. 
 
@@ -9,7 +9,7 @@ We could separate those in 3 sections:
 - [Variants extractor Strategy](#variants-strategy)
 - [Extractors](#extractors)
 
-<h3 id="general-configuration"> General configuration </h3>
+## General configuration
 
 This are configs related to the whole scraper.
 
@@ -94,7 +94,7 @@ Example:
   ],
 ```
 
-<h3 id="variants-strategy">Variants Extractor</h3>
+## Variants Extractor
 
 This is where we will define the strategy which we are going to extract our variables from the provider to be worked on.
 If we aren't working in a generic platform like (shopify,bigcommerce,wix...) we will need to create a new variant extractor strategy.
@@ -107,4 +107,55 @@ In this variant extractor we will develop the logic to extract each variant for 
 ```
 After we define the strategy, we are available to define the extractor for each attribute from the Product class.
 
-<h3 id="extractors">Extractors</h3>
+## Extractors
+
+The extractors are objects or arrays of objects where we configure each of the attributes of the product class that we are going to extract.
+
+### PropertiesExtractors structure:
+
+```ts
+  propertiesExtractors: {
+    url: {...},
+    id: {...},
+    ...
+  }
+```
+
+### Extractors structure:
+
+All the extractors have the **extractorType** and the **extractorParams**.
+
+### extractorType
+
+The extractor type indicates the type of data to be hadled by our extractor example: 'additionalSections', 'array', 'boolean', 'breadcrumbs', 'bullets', 'images', 'text', etc.
+
+### extractorParams
+
+The extractor Params is an object where we are going to configure the strategy and the possible attributes that the strategy needs.
+
+Examples:
+
+```ts
+  propertiesExtractors: {
+    url: {
+      extractorType: 'text',
+      extractorParams: {
+        strategy: 'pageData',
+        path: 'url',
+      },
+    },
+    id: {
+      extractorType: 'text',
+      extractorParams: {
+        strategy: 'selectorTextContent',
+        selector: '.js-item-id',
+      },
+    availability: {
+      extractorType: 'boolean',
+      extractorParams: {
+        strategy: 'customData',
+        path: 'data.availability',
+      },
+    },
+  }
+```
