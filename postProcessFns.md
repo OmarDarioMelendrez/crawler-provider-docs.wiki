@@ -55,21 +55,40 @@ if (mainDescription) {
 
 ### extractBulletsFromAdditionalSections
 
-It takes the content of the additional sections, takes it's texts and adds them to the product bullets.
+It takes the content of the additional sections and then adds them to the product bullets.
+
+**maxLength:**
 
 **fnParams:**
 
-```js
+```ts
 {
   maxLength: number,
   filterRegexp?: string,
   htmlToTextOptions?: HtmlToTextOptions
 }
 ```
+### Example:
+```ts
+    {
+      fnName: 'extractBulletsFromAdditionalSections',
+      fnParams: {
+        filterRegexp: '\\*', // filter all the bullets containing only the * character
+        htmlToTextOptions: {
+          selectors: [ // whe set specific behavior for the parser
+            { selector: 'li', options: { leadingLineBreaks: 1 } }, // when begin a li elements block add a \n
+            { selector: 'table', format: 'skip' }, // skip the tables and not create bullets from this elements
+            { selector: '.description-blocks', format: 'skip' }, // skip specific elements in the DOM by their class
+          ],
+          preserveNewlines: false, // we preserve the \n found in the text. (sometimes we don't expect that, by default this is "true")
+        },
+      },
+    },
+```
 
 It runs this snippet.
 
-```js
+```ts
 const {
   fnParams: { maxLength = Infinity, filterRegexp = '' },
 } = postProcessFnObj
