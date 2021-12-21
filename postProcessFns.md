@@ -118,7 +118,7 @@ entity.bullets = [
 
 It adds the text content of the additional section with the DESCRIPTION_PLACEMENT property as ADJACENT to the bullets.
 
-  No params needed.
+  No params are needed.
 
   It runs this snippet.
 
@@ -154,6 +154,7 @@ Adds key value pairs from the content of the additional sections. It accepts key
   filterValues?: string[]
   maxLength?: number
   maxKeyLength?: number
+  htmlToTextOptions?: HtmlToTextOptions
 }
 ```
 
