@@ -63,6 +63,7 @@ It takes the content of the additional sections, takes it's texts and adds them 
 {
   maxLength: number,
   filterRegexp?: string,
+  htmlToTextOptions?: HtmlToTextOptions
 }
 ```
 
