@@ -96,20 +96,20 @@ Example:
 
 ## Variants Extractor
 
-This is where we will define the strategy which we are going to extract our variables from the provider to be worked on.
-If we aren't working in a generic platform like (shopify,bigcommerce,wix...) we will need to create a new variant extractor strategy.
-In this variant extractor we will develop the logic to extract each variant for the product and returns the specific information for each variant.
+Here is where we will define the strategy that is going to extract the provider's product variants to work on.
+If we aren't working in a generic platform (like shopify, bigcommerce, wix, etc) we will need to create a new variant extractor strategy.
+In this variant extractor we will develop the logic to extract each variant for the product and return the specific information of each one.
 
 ```ts
   variantsExtractor: {
     strategy: 'bigcommerce',
   },
 ```
-After we define the strategy, we are available to define the extractor for each attribute from the Product class.
+After we have defined the strategy, we can start to define the extractor for each property of the Product class.
 
 ## Extractors
 
-The extractors are objects or arrays of objects where we configure each of the attributes of the product class that we are going to extract.
+The extractors are objects or arrays of objects where we configure each of the properties of the Product class that we are going to extract.
 
 ### PropertiesExtractors structure:
 
