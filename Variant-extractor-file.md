@@ -60,7 +60,7 @@ To return correctly each of our variants in this example we interate over the ar
 3) we execute a callback passing it our generated product
 
 ```tsx
-		const element = createElement()
+    const element = createElement()
 
     // Get all the properties using the scraperConfig
     await extractProperties(
