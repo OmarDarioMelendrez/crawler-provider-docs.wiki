@@ -26,6 +26,20 @@ Example:
 ```ts
 sectionSelector: ".product-container"
 ```
+`navigationOptions`: 
+
+Example:  
+
+```ts
+    navigationOptions: {
+        timeout: 200000,
+        waitUntil: 'networkidle2',
+        userAgent:
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36',
+        clearExtraHeaders: true,
+        disableWaitUntil: true,
+    },
+```
 
 `postNavigateFns`:
 
