@@ -1,4 +1,4 @@
-## Create your provider branch (not necessary in replit)
+## Create your provider branch
 
 First create a new branch for working on your provider, it has to follow the convention `provider/generalScraper__<provider>`.
 
@@ -13,11 +13,12 @@ Create a typescript file inside `src/providers/generalScraper/scraperConfigs` wi
 
 The file should export an object called `scraperConfig`. In the next steps you will see how to populate the config.
 
-```js
+```ts
 import { TScraperConfig } from '../TExtractorConfig'
 import { DESCRIPTION_PLACEMENT } from '../../../interfaces/outputProduct'
+import Product from '../../../entities/product'
 
-export const scraperConfig: TScraperConfig = {
+export const scraperConfig: TScraperConfig<Product, { strategy: 'jrdunn' }> = {
 	// your config here
 }
 ```
