@@ -36,21 +36,19 @@ or just
 
   Sets as product description the content of the additional section that has set it's DESCRIPTION_PLACEMENT as MAIN.
 
-  No params needed.
+  We can configure the htmlToText options, for a custom format of the description.
 
-  It runs this snippet.
-```js
-const mainDescription = entity.additionalSections.find(
-  e => e.description_placement === DESCRIPTION_PLACEMENT.MAIN,
-)
-if (mainDescription) {
-  entity.description = htmlToText(mainDescription?.content, {
-    selectors: [
-      { selector: 'a', options: { ignoreHref: true } },
-      { selector: 'img', format: 'skip' },
-    ],
-  })
-}
+
+```ts
+        {
+            fnName: 'generateDescriptionFromMainDescription',
+            // fnParams is optional to customize the format.
+            fnParams: {
+                htmlToTextOptions: {
+                    selectors: [{ selector: '[class*=styled__FooterListItem]', format: 'li', options: { leadingLineBreaks: 1 } }] 
+                }
+            }
+        },
 ```
 
 ### extractBulletsFromAdditionalSections
